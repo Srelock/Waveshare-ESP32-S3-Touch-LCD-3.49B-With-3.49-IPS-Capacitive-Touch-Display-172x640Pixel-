@@ -1,0 +1,58 @@
+#ifndef USER_CONFIG_H
+#define USER_CONFIG_H
+
+// spi & i2c handle
+#define LCD_HOST SPI3_HOST
+
+// touch I2C port
+#define Touch_SCL_NUM (18)
+#define Touch_SDA_NUM (17)
+
+// touch esp
+#define ESP_SCL_NUM (48)
+#define ESP_SDA_NUM (47)
+
+//  DISP
+#define EXAMPLE_PIN_NUM_LCD_CS (9)
+#define EXAMPLE_PIN_NUM_LCD_PCLK (10)
+#define EXAMPLE_PIN_NUM_LCD_DATA0 (11)
+#define EXAMPLE_PIN_NUM_LCD_DATA1 (12)
+#define EXAMPLE_PIN_NUM_LCD_DATA2 (13)
+#define EXAMPLE_PIN_NUM_LCD_DATA3 (14)
+#define EXAMPLE_PIN_NUM_LCD_RST (21)
+#define EXAMPLE_PIN_NUM_BK_LIGHT (8)
+
+#define I2C_TOUCH_ADDR 0x3b
+#define EXAMPLE_PIN_NUM_TOUCH_RST (-1)
+#define EXAMPLE_PIN_NUM_TOUCH_INT (-1)
+
+#define EXAMPLE_LVGL_TICK_PERIOD_MS 5
+#define EXAMPLE_LVGL_TASK_MAX_DELAY_MS 500
+#define EXAMPLE_LVGL_TASK_MIN_DELAY_MS 5
+
+/*bl test*/
+#define Backlight_Testing 0
+
+/*ADDR*/
+#define EXAMPLE_RTC_ADDR 0x51
+
+#define EXAMPLE_IMU_ADDR 0x6b
+
+#define USER_DISP_ROT_90 1
+#define USER_DISP_ROT_NONO 0
+#define Rotated USER_DISP_ROT_90
+
+#if (Rotated == USER_DISP_ROT_NONO)
+#define EXAMPLE_LCD_H_RES 172
+#define EXAMPLE_LCD_V_RES 640
+#else
+#define EXAMPLE_LCD_H_RES 640
+#define EXAMPLE_LCD_V_RES 172
+#endif
+
+#define LCD_NOROT_HRES 172
+#define LCD_NOROT_VRES 640
+#define LVGL_DMA_BUFF_LEN (LCD_NOROT_HRES * 64 * 2)
+#define LVGL_SPIRAM_BUFF_LEN (EXAMPLE_LCD_H_RES * EXAMPLE_LCD_V_RES * 2)
+
+#endif
